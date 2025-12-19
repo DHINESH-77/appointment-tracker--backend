@@ -7,7 +7,8 @@ export const auth=(req,res,next)=>{
    if(!token){
     return res.status(401).json({message:"Not authenticated"})
    }
-   const decoded = jwt.verify(token,process.env.JWT_Secret)
+   const secret = process.env.JWT_Secret || "mysecretkey";
+   const decoded = jwt.verify(token,secret)
    req.user = decoded;
    next()
 }
