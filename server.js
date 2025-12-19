@@ -28,7 +28,6 @@ app.use("/login",loginRouter)
 app.use("/app",appointmentRouter)
 app.use("/diary", diaryRouter)
 
-const PORT=process.env.PORT||5000
 app.listen(5000,()=>{
     console.log("server running on 5000");
 }
