@@ -28,6 +28,10 @@ app.use("/login",loginRouter)
 app.use("/app",appointmentRouter)
 app.use("/diary", diaryRouter)
 
+app.get("/",(req,res)=>{
+    res.json({message:"API is running"})
+})
+
 app.listen(5000,()=>{
     console.log("server running on 5000");
 }
